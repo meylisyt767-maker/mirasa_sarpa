@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mirasa Sarpa - Türkmen Elektron Kitaphanasy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #2d8659;
+            --red: #c8102e;
+            --white: #ffffff;
+            --bg-light: #f8f9fa;
+            --text-dark: #1a1a1a;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--green) 0%, #1e5a3d 100%);
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .header h1 {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .action-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-top: 4px solid var(--green);
+        }
+
+        .action-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .action-card h2 {
+            color: var(--green);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: var(--green);
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn {
+            background: var(--green);
+            color: var(--white);
+            padding: 0.85rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 0.5rem;
+        }
+
+        .btn:hover {
+            background: #246b49;
+            transform: scale(1.02);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .search-box {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--green);
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .book-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-left: 4px solid var(--red);
+        }
+
+        .book-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .book-card h3 {
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .book-meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .book-desc {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .download-btn {
+            background: var(--red);
+            color: var(--white);
+            padding: 0.7rem 1.2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .download-btn:hover {
+            background: #a00d26;
+        }
+
+        .success-msg,
+        .error-msg {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            display: none;
+        }
+
+        .success-msg {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error-msg {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #666;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: #666;
+            margin-top: 3rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+            }
+
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 0.75rem;
+            background: var(--bg-light);
+            border: 2px dashed #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #666;
+        }
+
+        .file-input-label:hover {
+            border-color: var(--green);
+            background: #f0f8f4;
+        }
+
+        .file-selected {
+            color: var(--green);
+            font-weight: 500;
+        }
+
+        .stats {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .stats h3 {
+            color: var(--green);
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--red);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📚 Mirasa Sarpa</h1>
+        <p>Türkmen Elektron Kitaphanasy - Mirasymyzy Goralyň</p>
+    </div>
+
+    <div class="container">
+        <div class="stats">
+            <h3>Kitaplaryň sany</h3>
+            <div class="stats-number" id="bookCount">0</div>
+        </div>
+
+        <div class="actions">
+            <div class="action-card">
+                <h2>➕ Täze Kitap Goş</h2>
+                <div id="uploadSuccess" class="success-msg"></div>
+                <div id="uploadError" class="error-msg"></div>
+                <form id="uploadForm">
+                    <div class="input-group">
+                        <label>Kitabyň Ady:</label>
+                        <input type="text" id="bookTitle" required placeholder="mysal: Magtymguly Pyragy">
+                    </div>
+                    <div class="input-group">
+                        <label>Ýazyjy:</label>
+                        <input type="text" id="bookAuthor" required placeholder="mysal: Magtymguly Pyragy">
+                    </div>
+                    <div class="input-group">
+                        <label>Gysgaça Düşündiriş:</label>
+                        <textarea id="bookDesc" required placeholder="Kitap hakda gysgaça maglumat..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Kitap Faýly (PDF, EPUB, TXT):</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="bookFile" accept=".pdf,.epub,.txt,.doc,.docx" required>
+                            <label for="bookFile" class="file-input-label" id="fileLabel">
+                                📄 Faýl saýlaň
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Kitap Goş</button>
+                </form>
+            </div>
+
+            <div class="action-card">
+                <h2>🔍 Kitap Gözle</h2>
+                <div class="search-box" style="padding: 0; box-shadow: none;">
+                    <input type="text" id="searchInput" placeholder="Kitap ady, ýazyjy ýa-da açar söz giriziň...">
+                </div>
+                <p style="color: #666; font-size: 0.9rem; margin-top: 1rem;">
+                    Aşakda ähli kitaplary görüp bilersiňiz. Gözleg ulanyp, isleýän kitabyňyzy çalt tapyp bilersiňiz.
+                </p>
+            </div>
+        </div>
+
+        <div class="books-section">
+            <h2 style="color: var(--green); margin-bottom: 1.5rem; font-size: 1.8rem;">Kitaplar Kolleksiýasy</h2>
+            <div id="booksGrid" class="books-grid">
+                <div class="empty-state">
+                    <svg fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 2H9c-1.1 0-2 .9-2 2v5.5c0 .28.22.5.5.5s.5-.22.5-.5V4h11v16H8v-3.5c0-.28-.22-.5-.5-.5s-.5.22-.5.5V20c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                        <path d="M5 16h6v2H5zm0-4h6v2H5zm11-6h-6v2h6zm0 4h-6v2h6z"/>
+                    </svg>
+                    <h3>Heniz kitap ýok</h3>
+                    <p>Ilkinji kitaby goşuň we kitaphanany doluň!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2024 Mirasa Sarpa - Türkmen Elektron Kitaphanasy</p>
+        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">Mirasymyzy bilelikde goralyň 🇹🇲</p>
+    </div>
+
+    <script>
+        // LocalStorage açar
+        const STORAGE_KEY = 'mirasaSarpaBooks';
+
+        // Kitaplary ýükle
+        function loadBooks() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        // Kitaplary sakla
+        function saveBooks(books) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+            updateBookCount();
+        }
+
+        // Kitaplaryň sanyny täzele
+        function updateBookCount() {
+            const books = loadBooks();
+            document.getElementById('bookCount').textContent = books.length;
+        }
+
+        // Kitaplary görkezmek
+        function displayBooks(booksToShow = null) {
+            const books = booksToShow || loadBooks();
+            const grid = document.getElementById('booksGrid');
+            
+            if (books.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <svg fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 2H9c-1.1 0-2 .9-2 2v5.5c0 .28.22.5.5.5s.5-.22.5-.5V4h11v16H8v-3.5c0-.28-.22-.5-.5-.5s-.5.22-.5.5V20c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                            <path d="M5 16h6v2H5zm0-4h6v2H5zm11-6h-6v2h6zm0 4h-6v2h6z"/>
+                        </svg>
+                        <h3>Kitap tapylmady</h3>
+                        <p>Gözleg kriteriaňyzy üýtgediň ýa-da täze kitap goşuň</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = books.map((book, index) => `
+                <div class="book-card">
+                    <h3>${escapeHtml(book.title)}</h3>
+                    <div class="book-meta">
+                        <strong>Ýazyjy:</strong> ${escapeHtml(book.author)}
+                    </div>
+                    <div class="book-meta">
+                        <strong>Goşulan:</strong> ${new Date(book.date).toLocaleDateString('tk-TM')}
+                    </div>
+                    <div class="book-desc">${escapeHtml(book.description)}</div>
+                    <button class="download-btn" onclick="downloadBook(${index})">
+                        ⬇ Ýükläp Al
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // HTML escape
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Faýl saýlanylanyny görkezmek
+        document.getElementById('bookFile').addEventListener('change', function(e) {
+            const label = document.getElementById('fileLabel');
+            if (e.target.files.length > 0) {
+                label.textContent = `✓ ${e.target.files[0].name}`;
+                label.classList.add('file-selected');
+            } else {
+                label.textContent = '📄 Faýl saýlaň';
+                label.classList.remove('file-selected');
+            }
+        });
+
+        // Kitap goşmak
+        document.getElementById('uploadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('bookTitle').value;
+            const author = document.getElementById('bookAuthor').value;
+            const description = document.getElementById('bookDesc').value;
+            const fileInput = document.getElementById('bookFile');
+            const file = fileInput.files[0];
+
+            const successMsg = document.getElementById('uploadSuccess');
+            const errorMsg = document.getElementById('uploadError');
+            
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+
+            if (!file) {
+                errorMsg.textContent = '❌ Faýl saýlaň!';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Faýly Base64-e öwür
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const books = loadBooks();
+                
+                const newBook = {
+                    id: Date.now(),
+                    title: title,
+                    author: author,
+                    description: description,
+                    fileName: file.name,
+                    fileData: event.target.result,
+                    fileType: file.type,
+                    date: new Date().toISOString()
+                };
+
+                books.unshift(newBook);
+                saveBooks(books);
+                displayBooks();
+
+                // Formy arassala
+                document.getElementById('uploadForm').reset();
+                document.getElementById('fileLabel').textContent = '📄 Faýl saýlaň';
+                document.getElementById('fileLabel').classList.remove('file-selected');
+
+                successMsg.textContent = '✓ Kitap üstünlikli goşuldy!';
+                successMsg.style.display = 'block';
+
+                setTimeout(() => {
+                    successMsg.style.display = 'none';
+                }, 5000);
+            };
+
+            reader.onerror = function() {
+                errorMsg.textContent = '❌ Faýl okamakda ýalňyşlyk ýüze çykdy!';
+                errorMsg.style.display = 'block';
+            };
+
+            reader.readAsDataURL(file);
+        });
+
+        // Kitap ýükläp almak
+        function downloadBook(index) {
+            const books = loadBooks();
+            const book = books[index];
+            
+            if (!book) return;
+
+            const link = document.createElement('a');
+            link.href = book.fileData;
+            link.download = book.fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Gözleg funksiýasy
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                displayBooks();
+                return;
+            }
+
+            const books = loadBooks();
+            const filtered = books.filter(book => 
+                book.title.toLowerCase().includes(searchTerm) ||
+                book.author.toLowerCase().includes(searchTerm) ||
+                book.description.toLowerCase().includes(searchTerm)
+            );
+
+            displayBooks(filtered);
+        });
+
+        // Başlangyç ýüklemek
+        displayBooks();
+        updateBookCount();
+    </script>
+</body>
+</html>
